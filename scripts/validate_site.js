@@ -44,6 +44,8 @@ function localTargetExists(url) {
 }
 
 const pages = [
+  { file: 'pt/mapa-populacao.html', lang: 'pt-PT', alternate: '/en/population-map.html' },
+  { file: 'en/population-map.html', lang: 'en', alternate: '/pt/mapa-populacao.html' },
   { file: 'pt/process-mining-saude.html', lang: 'pt-PT', alternate: '/en/process-mining-healthcare.html' },
   { file: 'en/process-mining-healthcare.html', lang: 'en', alternate: '/pt/process-mining-saude.html' },
   { file: 'pt/formacao-palestras.html', lang: 'pt-PT', alternate: '/en/speaking-training.html' },
@@ -76,6 +78,9 @@ check(exists('assets/vendor/phosphor/phosphor.css'), 'Phosphor icon stylesheet e
 check(exists('assets/vendor/phosphor/Phosphor.woff2'), 'Phosphor icon font exists');
 check(exists('assets/img/projects-header.svg'), 'projects header asset exists');
 check(exists('assets/img/projects-og.png'), 'projects social preview PNG exists');
+const terrain = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'assets/terrain.gz')));
+check(terrain.length === 894 * 690 * 5, 'Blue Terrain grid dimensions');
+check(exists('assets/img/projects/blue-terrain.png'), 'Blue Terrain static view');
 check(exists('sitemap.xml'), 'sitemap exists');
 check(exists('publications/publications_en.html'), 'generated English publications HTML exists');
 check(exists('publications/publications_pt.html'), 'generated Portuguese publications HTML exists');
@@ -156,12 +161,12 @@ const projectExpectations = [
   {
     file: 'en/projects.html',
     intro: 'Hospital Simulator',
-    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Mapping &amp; Power BI', 'PMTool']
+    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Blue Terrain 3D', 'PMTool']
   },
   {
     file: 'pt/projetos.html',
     intro: 'Do planeamento em saúde à simulação hospitalar',
-    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Mapping &amp; Power BI', 'PMTool']
+    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Blue Terrain 3D', 'PMTool']
   }
 ];
 

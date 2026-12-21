@@ -165,7 +165,9 @@ for (const testCase of cases) {
         expect(bodyText).toMatch(/Ver projetos/);
       }
       await expect(page.locator('.home-work .activity-row')).toHaveCount(4);
-      for (const key of ['hospital','webpls','mapping','pmtool']) {
+      const gis = testCase.locale === 'pt' ? '/pt/mapa-populacao.html' : '/en/population-map.html';
+      await expect(page.locator('.home-work a[href="' + gis + '"]')).toHaveCount(1);
+      for (const key of ['hospital','webpls','pmtool']) {
         await expect(page.locator('.home-work a[href$="#project-' + key + '"]')).toHaveCount(1);
       }
       await expect(page.locator('.home-hero__portrait .profile-photo')).toBeVisible();

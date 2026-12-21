@@ -1,0 +1,35 @@
+main.gis {max-width:1060px;margin:auto;padding:24px clamp(14px,3vw,36px)}
+main.gis .page-header {padding:0;margin:0 0 16px;border:0}
+main.gis .page-header .lead {max-width:none;margin-top:8px}
+.gis figure {margin:0}
+.gis .bar,.gis figcaption {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.gis .bar {margin-bottom:10px}
+.gis .layers,.gis .controls {display:flex;border:1px solid var(--border-color);border-radius:10px;padding:3px;background:var(--surface-color)}
+.gis button {font:inherit;font-weight:600;cursor:pointer;background:transparent;color:var(--text-color);border:0;border-radius:7px;padding:8px 14px}
+.gis button:hover {background:var(--secondary-color)}
+.gis button[aria-pressed=true] {background:#0d47a1;color:white}
+.gis .plot {position:relative;overflow:hidden;border:1px solid var(--border-color);border-radius:12px;background:radial-gradient(ellipse at 50% 40%,white,#eef5fe);height:clamp(390px,56vh,660px)}
+[data-theme=dark] .gis .plot {background:radial-gradient(ellipse at center,#1d3554,#0c192c)}
+.gis canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(3px 12px 9px #0f315440)}
+.gis canvas:active {cursor:grabbing}
+.gis canvas:focus-visible {outline:3px solid #2284ff;outline-offset:-4px}
+.gis .controls {position:absolute;right:12px;bottom:12px;flex-direction:column}
+.gis .controls button {display:grid;place-items:center;width:38px;height:38px;padding:0;font:500 22px system-ui}
+.gis .plot p {position:absolute;bottom:4px;left:12px;font-size:13px}
+.gis figcaption {margin:12px 0;font-size:14px}
+.gis small {white-space:pre;font-size:13px}
+.gis small:before {display:inline-block;content:'';margin-right:10px;width:104px;height:8px;border-radius:2px;background:linear-gradient(90deg,#edf5ff,#2171d8,#031b6c)}
+.gis .access small:before {background:linear-gradient(90deg,#106cf3 50%,#032180 50%)}
+.gis #gesture {font-size:14px}
+.gis details {margin:18px 0;padding:14px 0;border-block:1px solid var(--border-color)}
+.gis summary {cursor:pointer;font-weight:600}
+.gis details p {font-size:14px;margin:12px 0}
+.gis .static .plot {background:white url(/assets/img/projects/blue-terrain.png) center/contain no-repeat}
+.gis .static :is(.controls,.layers,canvas),.gis .static + #gesture {display:none}
+@media(max-width:700px){
+  .gis .plot {height:calc(76vw + 76px)}
+  .gis .layers {width:100%}
+  .gis button {flex:1;padding:9px 2px;font-size:13px}
+  .gis .controls {flex-direction:row;bottom:6px;right:6px}
+  .gis .controls button {flex:none}
+}
