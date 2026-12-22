@@ -55,6 +55,7 @@ body.atlas{--paper:#fff;--ink:#071c49;--blue:#006bed;--line:#cdd7e3;--shadow:0 3
 .gis .site-key span:before{font-size:24px}
 .gis .pin.emergency:before,.gis .site-key span:first-child:before{content:"\e314";color:var(--blue)}
 .gis .pin:is(:hover,[aria-pressed=true]):before{font-size:46px;position:absolute;bottom:-4px;left:-7px;color:var(--blue)}
+.gis .pin i,.gis .pin:before{pointer-events:none}
 .gis .pin i{position:absolute;height:1px;background:var(--ink);top:50%;left:50%;transform-origin:left center;z-index:-1}
 .gis .pin-label{pointer-events:none;padding:5px 12px;font:600 clamp(15px,1.45vw,22px)/1.3 'Segoe UI',sans-serif;border-radius:9px;white-space:nowrap;z-index:1}
 .gis figcaption{padding:6px 12px;font-size:14px;line-height:1.45;border-radius:9px;pointer-events:none}
@@ -86,7 +87,9 @@ body.atlas{--paper:#fff;--ink:#071c49;--blue:#006bed;--line:#cdd7e3;--shadow:0 3
 .gis .controls button{width:35px}
 }
 @media(max-width:850px){
-.gis #camera:not([hidden]){bottom:58px}
+.gis .plot:has(#camera:not([hidden])){box-sizing:content-box;padding-bottom:116px}
+.gis .plot:has(#camera:not([hidden])) .controls{bottom:120px}
+.gis #camera:not([hidden]){bottom:6px;right:50%;transform:translateX(50%);width:min(94%,340px)}
 .atlas>header{height:60px}
 .atlas>nav.site-nav{min-height:60px}
 .gis .page-header{position:static;width:auto;padding:16px 4vw 0}

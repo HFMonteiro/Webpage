@@ -18,6 +18,25 @@ for (const path of ['/pt/mapa-populacao.html', '/en/population-map.html']) {
       await page.setViewportSize({ width, height: 800 });
       const buttons = page.locator('.layers button');
       const caption = page.locator('figcaption');
+      const camera = page.locator('[data-action=camera]');
+      await camera.click();
+      await page.locator('#rotation').press('PageUp');
+      await expect(page.locator('#rotation')).toHaveValue('36');
+      await expect.poll(() => page.evaluate(() => {
+        const pins = [...document.querySelectorAll('.pin:not([hidden])')];
+        const controls = [...document.querySelectorAll('#camera,.controls,.pin-label,.layers')];
+        return pins.length === 16 && pins.every((pin,i) => {
+          const a = pin.getBoundingClientRect();
+          return [...pins.slice(i+1), ...controls].every(other => {
+            const b = other.getBoundingClientRect();
+            return a.right<=b.left || a.left>=b.right || a.bottom<=b.top || a.top>=b.bottom;
+          });
+        });
+      })).toBe(true);
+      await page.locator('.pin[aria-label=Lomba]').click();
+      await expect(page.locator('#facility')).toHaveValue('Lomba');
+      await page.locator('[data-action=reset]').click();
+      await camera.click();
       for (const index of [1, 0, 1]) {
         await buttons.nth(index).click();
         await expect(buttons.nth(index)).toHaveAttribute('aria-pressed', 'true');

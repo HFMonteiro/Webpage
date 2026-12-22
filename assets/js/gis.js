@@ -80,7 +80,10 @@
   function projectSites(cx,cy,c,s,pitch,rise,size,ratio){
     const occupied=[];
     let labelBox;
-    const width=plot.clientWidth,height=plot.clientHeight;
+    const width=canvas.clientWidth,height=canvas.clientHeight;
+    const panel=desktop.matches&&!camera.hidden?camera:null;
+    const minY=desktop.matches?(panel&&!caption.hidden?80:30):60;
+    const maxY=height-(desktop.matches?(!panel&&!caption.hidden?172:122):72);
     for(const site of [selected,...sites.filter(entry=>entry!==selected)]){
       const dx=site.x-438,dy=site.y-318;
       const level=map[4*(Math.floor((site.y+190)*2)*1960+Math.floor((site.x+31)*2))]*.4;
@@ -91,12 +94,13 @@
       if(site===selected)label.hidden=site.pin.hidden;
       if(site.pin.hidden)continue;
       let px=x, py=y;
-      for(let j=0;j<90;j++){
+      for(let j=0;j<1600;j++){
         const angle=j*2.4, radius=7*Math.sqrt(j);
-        px=Math.min(width-16,Math.max(16,x+Math.sin(angle)*radius));
-        py=Math.min(height-(desktop.matches?112:68),Math.max(desktop.matches?20:58,y-12-Math.cos(angle)*radius));
+        px=Math.min(width-22,Math.max(22,x+Math.sin(angle)*radius));
+        py=Math.min(maxY,Math.max(minY,y-12-Math.cos(angle)*radius));
+        if(panel && px>panel.offsetLeft-24 && py>panel.offsetTop-24)continue;
         if(labelBox && px>labelBox.left && px<labelBox.right && py>labelBox.top && py<labelBox.bottom)continue;
-        if(!occupied.some(([u,v])=>Math.hypot(u-px,v-py)<31))break;
+        if(!occupied.some(([u,v])=>Math.abs(u-px)<36 && Math.abs(v-py)<36))break;
       }
       occupied.push([px,py]);
       site.pin.style.left=px+'px';
@@ -104,7 +108,8 @@
 
       if(site===selected){
         const w=label.offsetWidth,h=label.offsetHeight;
-        const left=px+w+34<width?px+26:px-w-26;
+        const limit=panel && py>panel.offsetTop-h ? panel.offsetLeft : width;
+        const left=px+w+34<limit?px+26:px-w-26;
         const top=Math.max(8,py-h/2);
         label.style.left=left+'px';
         label.style.top=top+'px';
@@ -120,7 +125,7 @@
     tilt.value=Math.round(view.tilt/rad);
     rotation.value=Math.round(Math.atan2(Math.sin(view.angle),Math.cos(view.angle))/rad);
     const fast=pointers.size>0;
-    const width=plot.clientWidth,height=plot.clientHeight;
+    const width=canvas.clientWidth,height=canvas.clientHeight;
     if(!width||!height)return;
     const dark=document.documentElement.dataset.theme==='dark';
     const ratio=Math.min(fast?1:2,(fast?740:2100)/width);
