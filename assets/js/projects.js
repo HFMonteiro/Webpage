@@ -25,12 +25,12 @@ const projects = {
     link: '/pt/process-mining-saude.html', label: 'Explorar o percurso de rastreio'
   },
   mapping: {
-    title: 'Blue Terrain 3D', category: 'Dados e inteligência territorial', status: 'Mapping & GIS · Censos 2021',
-    image: '/assets/img/projects/blue-terrain.png', alt: 'Relevo 3D de Gaia, Espinho e Lomba com o Atlântico e o Douro',
-    intro: 'Como se distribui a população de Gaia e Espinho?',
+    title: 'Rede de saúde de Gaia e Espinho', category: 'Dados e inteligência territorial', status: 'Mapping & GIS · Censos 2021',
+    image: '/assets/img/projects/health-network.png', alt: 'Polos de cuidados primários e urgência hospitalar no território de Gaia, Espinho e Lomba',
+    intro: 'Análise territorial da rede de cuidados de saúde.',
     context: 'O mapa combina o relevo de Gaia, Espinho e Lomba com dados dos Censos 2021 e da rede rodoviária.',
-    features: 'Rode o relevo, aproxime-se da costa e alterne entre a densidade da população com 65 ou mais anos e os percursos modelados até à urgência.',
-    link: '/pt/mapa-populacao.html', label: 'Explorar em 3D'
+    features: 'O mapa identifica 15 polos de cuidados primários e a urgência do Hospital Eduardo Santos Silva. Os percursos são estimativas do modelo rodoviário.',
+    link: '/pt/mapa-populacao.html', label: 'Consultar o mapa'
   }
 };
 const projectsEn = {
@@ -50,12 +50,12 @@ const projectsEn = {
     link:'https://webplsulsge.vercel.app/objetivos-eixos.html'
   },
   mapping: {
-    title:'Blue Terrain 3D', category:'Data and geographic analysis', status:'Mapping & GIS · 2021 census',
-    image:'/assets/img/projects/blue-terrain.png', alt: '3D terrain of Gaia, Espinho and Lomba with the Atlantic and the Douro',
-    intro:'How is the population of Gaia and Espinho distributed?',
+    title:'Gaia and Espinho healthcare network', category:'Data and geographic analysis', status:'Mapping & GIS · 2021 census',
+    image:'/assets/img/projects/health-network.png', alt: 'Primary care sites and emergency department in Gaia, Espinho and Lomba',
+    intro:'Spatial analysis of the healthcare network.',
     context:'The map combines the terrain of Gaia, Espinho and Lomba with 2021 census data and the road network.',
-    features:'Rotate the terrain, zoom in on the coast and switch between population density for people aged 65+ and modelled routes to emergency care.',
-    link:'/en/population-map.html', label:'Explore in 3D'
+    features:'The map identifies 15 primary care sites and the emergency department at Hospital Eduardo Santos Silva. Routes are based on a road network model.',
+    link:'/en/population-map.html', label:'View the map'
   },
   pmtool: {
     title:'PMTool', category:'Process mining', status:'Process analysis · In development',

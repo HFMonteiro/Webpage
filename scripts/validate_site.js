@@ -80,7 +80,15 @@ check(exists('assets/img/projects-header.svg'), 'projects header asset exists');
 check(exists('assets/img/projects-og.png'), 'projects social preview PNG exists');
 const terrain = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'assets/terrain.gz')));
 check(terrain.length === 894 * 690 * 5, 'Blue Terrain grid dimensions');
-check(exists('assets/img/projects/blue-terrain.png'), 'Blue Terrain static view');
+const sites = JSON.parse(read('assets/health-sites.json'));
+check(sites.length === 16 && new Set(sites.map(s => s.name)).size === 16, 'Distinct healthcare sites');
+check(sites.filter(s => s.type === 'primary').length === 15, 'Primary care sites');
+for (const {x,y,type,name} of sites) {
+  const offset = 5 * (Math.floor(y) * 894 + Math.floor(x));
+  check(x>=0 && x<894 && y>=0 && y<690 && terrain[offset]>0 && terrain[offset]<100 &&
+    (type==='primary' || (type==='emergency' && terrain[offset+4]===3)), 'Site on terrain: '+name);
+}
+check(exists('assets/img/projects/health-network.png'), 'Blue Terrain static view');
 check(exists('sitemap.xml'), 'sitemap exists');
 check(exists('publications/publications_en.html'), 'generated English publications HTML exists');
 check(exists('publications/publications_pt.html'), 'generated Portuguese publications HTML exists');
@@ -161,12 +169,12 @@ const projectExpectations = [
   {
     file: 'en/projects.html',
     intro: 'Hospital Simulator',
-    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Blue Terrain 3D', 'PMTool']
+    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Gaia and Espinho healthcare network', 'PMTool']
   },
   {
     file: 'pt/projetos.html',
     intro: 'Do planeamento em saúde à simulação hospitalar',
-    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Blue Terrain 3D', 'PMTool']
+    projects: ['Hospital Simulator', 'WebPLS Gaia', 'Rede de saúde de Gaia e Espinho', 'PMTool']
   }
 ];
 

@@ -10,7 +10,7 @@ main.gis .page-header .lead {max-width:none;margin-top:8px}
 .gis button[aria-pressed=true] {background:#0d47a1;color:white}
 .gis .plot {position:relative;overflow:hidden;border:1px solid var(--border-color);border-radius:12px;background:radial-gradient(ellipse at 50% 40%,white,#eef5fe);height:clamp(390px,56vh,660px)}
 [data-theme=dark] .gis .plot {background:radial-gradient(ellipse at center,#1d3554,#0c192c)}
-.gis canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(3px 12px 9px #0f315440)}
+.gis canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(1px 5px 5px #0f315425)}
 .gis canvas:active {cursor:grabbing}
 .gis canvas:focus-visible {outline:3px solid #2284ff;outline-offset:-4px}
 .gis .controls {position:absolute;right:12px;bottom:12px;flex-direction:column}
@@ -24,7 +24,7 @@ main.gis .page-header .lead {max-width:none;margin-top:8px}
 .gis details {margin:18px 0;padding:14px 0;border-block:1px solid var(--border-color)}
 .gis summary {cursor:pointer;font-weight:600}
 .gis details p {font-size:14px;margin:12px 0}
-.gis .static .plot {background:white url(/assets/img/projects/blue-terrain.png) center/contain no-repeat}
+.gis .static .plot {background:white url(/assets/img/projects/health-network.png) center/contain no-repeat}
 .gis .static :is(.controls,.layers,canvas),.gis .static + #gesture {display:none}
 @media(max-width:700px){
   .gis .plot {height:calc(76vw + 76px)}
@@ -32,4 +32,34 @@ main.gis .page-header .lead {max-width:none;margin-top:8px}
   .gis button {flex:1;padding:9px 2px;font-size:13px}
   .gis .controls {flex-direction:row;bottom:6px;right:6px}
   .gis .controls button {flex:none}
+}
+.gis .network{display:grid;grid-template-columns:minmax(0,1fr) 280px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden}
+.gis .plot{border:0;border-radius:0;height:clamp(420px,56vh,580px)}
+.gis .site-info{padding:22px;background:var(--surface-color);border-left:1px solid var(--border-color);min-width:0}
+.gis .site-info label{font-size:13px;font-weight:600}
+.gis select{display:block;width:100%;margin:6px 0 24px;padding:10px 6px;font:inherit;font-size:14px;color:inherit;background:var(--surface-color);border:1px solid var(--border-color);border-radius:5px}
+.gis #site-name{font-size:21px;line-height:1.2;display:block}
+.gis .site-info p{font-size:14px;line-height:1.5;margin:8px 0}
+.gis .site-key{display:grid;gap:12px;border-block:1px solid var(--border-color);padding:18px 0;margin:20px 0;font-size:13px}
+.gis .site-key span{display:flex;align-items:center;gap:9px}
+.gis .site-key span:before,.gis .pin:before{content:'';display:grid;place-items:center;position:relative;width:12px;height:12px;border-radius:50%;background:#063567;border:2px solid white;box-shadow:0 0 0 1px #06356788;z-index:1}
+.gis .site-key span:first-child:before,.gis .emergency:before{content:'+';color:white;font:bold 16px/16px Arial;background:#ad3442;border-radius:4px;width:16px;height:16px}
+.gis .pin,.gis .pin:hover,.gis .pin[aria-pressed=true]{position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;padding:0;background:transparent;display:grid;place-items:center}
+.gis .pin[hidden]{display:none}
+.gis .pin[aria-pressed=true]:before,.gis .pin:hover:before{box-shadow:0 0 0 2px #0b315d,0 0 0 6px #5094f669}
+.gis .pin i{position:absolute;height:1.5px;left:50%;top:50%;background:#092c60;transform-origin:left center;pointer-events:none}
+.gis .pin i:after{content:'';position:absolute;right:-2px;top:-1px;width:4px;height:4px;background:#092c60;border-radius:50%}
+.gis .static .network{display:block}
+.gis .static .site-info{display:none}
+.gis .pin-label{position:absolute;pointer-events:none;right:14px;top:14px;background:#102e55;color:#fff;padding:6px 9px;border-radius:4px;font:600 13px/1.3 system-ui;box-shadow:0 2px 6px #19344a26}
+@media(max-width:850px){
+  .gis .pin-label{right:10px;top:8px;max-width:calc(100% - 20px);padding:4px 8px;font-size:12px}
+}
+@media(max-width:850px){
+  .gis .network{grid-template-columns:1fr}
+  .gis .site-info{padding:14px;border:0;border-top:1px solid var(--border-color)}
+  .gis .plot{height:clamp(316px,82vw,475px)}
+  .gis .site-key{display:flex;flex-wrap:wrap;margin:12px 0;padding:10px 0}
+  .gis select{margin-bottom:12px;font-size:16px}
+  .gis #site-name{display:none}
 }

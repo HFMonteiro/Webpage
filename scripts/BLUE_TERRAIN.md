@@ -1,5 +1,9 @@
 # Blue Terrain 3D — pré-visualização local
 
+## Rede de saúde de Gaia e Espinho
+
+Onde se localizam os serviços de referência em relação à população 65+? A camada assets/health-sites.json deriva de uls-atlas/output/data.json, campo health (SHA256 do ficheiro: e6388def7416b0c07d3f41034ecb651dfc792f5b92ae7d1445d6b8cf2dc5728d). Preservar x e y da grelha original, retirar o prefixo CSP dos rótulos e identificar o último ponto como urgência. Os 15 polos documentados em rustgis-relevo-amp/output/satelite-uls/rede-saude/centros-saude.geojson são referências geográficas, não um inventário completo ou operacional. A urgência corresponde ao destino de csp-access/output/urgencias.geojson. npm test valida 16 nomes distintos, posições em terra e coincidência do destino. Capturar .plot em PT a 1280 × 940, sem .controls, para health-network.png.
+
 Pergunta: onde se concentra a população 65+ em Gaia, Espinho e Lomba e que troços convergem para uma urgência de referência? Não estima procura clínica nem tempos de viagem.
 
 Reprodução na raiz do site: `python -B scripts/blue-terrain.py "../map project/experiments"` (Python com NumPy, Pillow, SciPy e pyproj). Leitura dos derivados do laboratório sem executar o renderer original. O script verifica os seis hashes do MAP 11 e usa a agregação de network.py. Para a imagem de capa, capturar o canvas em modo claro, 1340 × 1072, escala 1, movimento reduzido e controlos ocultos, vista inicial em /pt/mapa-populacao.html.
