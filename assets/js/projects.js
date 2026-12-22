@@ -26,7 +26,7 @@ const projects = {
   },
   mapping: {
     title: 'Rede de saúde de Gaia e Espinho', category: 'Dados e inteligência territorial', status: 'Mapping & GIS · Censos 2021',
-    image: '/assets/img/projects/health-network.png', alt: 'Polos de cuidados primários e urgência hospitalar no território de Gaia, Espinho e Lomba',
+    image: '/assets/img/projects/health-network-3d.jpg', alt: 'Polos de cuidados primários e urgência hospitalar no território de Gaia, Espinho e Lomba',
     intro: 'Análise territorial da rede de cuidados de saúde.',
     context: 'O mapa combina o relevo de Gaia, Espinho e Lomba com dados dos Censos 2021 e da rede rodoviária.',
     features: 'O mapa identifica 15 polos de cuidados primários e a urgência do Hospital Eduardo Santos Silva. Os percursos são estimativas do modelo rodoviário.',
@@ -51,7 +51,7 @@ const projectsEn = {
   },
   mapping: {
     title:'Gaia and Espinho healthcare network', category:'Data and geographic analysis', status:'Mapping & GIS · 2021 census',
-    image:'/assets/img/projects/health-network.png', alt: 'Primary care sites and emergency department in Gaia, Espinho and Lomba',
+    image:'/assets/img/projects/health-network-3d.jpg', alt: 'Primary care sites and emergency department in Gaia, Espinho and Lomba',
     intro:'Spatial analysis of the healthcare network.',
     context:'The map combines the terrain of Gaia, Espinho and Lomba with 2021 census data and the road network.',
     features:'The map identifies 15 primary care sites and the emergency department at Hospital Eduardo Santos Silva. Routes are based on a road network model.',
