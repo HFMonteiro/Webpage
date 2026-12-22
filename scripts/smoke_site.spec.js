@@ -2,10 +2,43 @@ const { test, expect } = require('@playwright/test');
 
 const baseURL = process.env.SITE_BASE_URL || 'http://127.0.0.1:4173';
 
+for (const path of ['/pt/mapa-populacao.html', '/en/population-map.html']) {
+  test(`Map controls stay clickable: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(baseURL + path);
+    await expect(page.locator('.pin:visible')).toHaveCount(16);
+    const nav = await page.locator('body > nav').boundingBox();
+    const lang = await page.locator('.lang-switcher').boundingBox();
+    expect(lang.y + lang.height).toBeLessThanOrEqual(nav.y + nav.height);
+    const label = await page.locator('.pin-label').boundingBox();
+    const pin = await page.locator('.pin[aria-label="Oliveira do Douro"]').boundingBox();
+    expect(pin.y + pin.height <= label.y || pin.y >= label.y + label.height ||
+      pin.x + pin.width <= label.x || pin.x >= label.x + label.width).toBe(true);
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const buttons = page.locator('.layers button');
+      const caption = page.locator('figcaption');
+      for (const index of [1, 0, 1]) {
+        await buttons.nth(index).click();
+        await expect(buttons.nth(index)).toHaveAttribute('aria-pressed', 'true');
+        await expect(buttons.nth(1-index)).toHaveAttribute('aria-pressed', 'false');
+        const box = await caption.boundingBox();
+        const controls = await page.locator('.layers').boundingBox();
+        expect(box.y + box.height <= controls.y || box.y >= controls.y + controls.height).toBe(true);
+      }
+      await buttons.nth(1).click();
+      await expect(caption).toBeHidden();
+    }
+  });
+}
+
 for (const locale of ['pt', 'en']) {
   test(`${locale} secondary navigation focus and news anchor stay visible`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${baseURL}/${locale}/${locale === 'pt' ? 'sobre' : 'about'}.html`);
+    const portrait = page.locator('.profile-heading .profile-photo');
+    await expect(portrait).toBeInViewport();
+    await expect.poll(() => portrait.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
     await page.locator('.section-nav a').first().focus();
     await page.keyboard.press('Tab');
     await expect(page.locator('.section-nav a').nth(1)).toHaveCSS('outline-color', 'rgb(183, 124, 0)');

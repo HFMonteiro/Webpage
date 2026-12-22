@@ -2,6 +2,10 @@
 
 ## Rede de saúde de Gaia e Espinho
 
+Vista inclinada: executar `python -B scripts/network-basemap.py "../map project/experiments"` nas mesmas condições do exportador. O PNG é uma grelha de dados (1960 × 1876, EPSG:3763, passo de visualização 15 m, não aumenta a resolução dos dados). Origem da grelha temática a 31 e 190 células de 30 m da origem do DEM. R = elevação em passos de 2 m, G = sombra, B = vias OSM ou água. Exagero vertical 6×, câmara inicial a 48° da vertical. O enquadramento inclui território exterior; a densidade e os corredores mantêm o recorte original. Sem edifícios na vista inclinada. As camadas são mutuamente exclusivas e começam desligadas.
+
+Entradas SHA256: altimetria-30m.tif e543de7858d63e31702ada72d2f2bf64404f6e460236b410848c44ae4a3d29dc; roads.json 970f2b25163be309893639a0c3f9f8e7e4a40b12db6800916fc4267026e1cfd7; raw-water.json dad88d4117fa9beb00958b6f97e67c0f1c41d947142e0f27f77feaa6905f9adb. OSM via extração local csp-access e uls-atlas. Confirmar sempre ODbL e atribuições antes de publicar.
+
 Onde se localizam os serviços de referência em relação à população 65+? A camada assets/health-sites.json deriva de uls-atlas/output/data.json, campo health (SHA256 do ficheiro: e6388def7416b0c07d3f41034ecb651dfc792f5b92ae7d1445d6b8cf2dc5728d). Preservar x e y da grelha original, retirar o prefixo CSP dos rótulos e identificar o último ponto como urgência. Os 15 polos documentados em rustgis-relevo-amp/output/satelite-uls/rede-saude/centros-saude.geojson são referências geográficas, não um inventário completo ou operacional. A urgência corresponde ao destino de csp-access/output/urgencias.geojson. npm test valida 16 nomes distintos, posições em terra e coincidência do destino. Capturar .plot em PT a 1280 × 940, sem .controls, para health-network.png.
 
 Pergunta: onde se concentra a população 65+ em Gaia, Espinho e Lomba e que troços convergem para uma urgência de referência? Não estima procura clínica nem tempos de viagem.

@@ -78,6 +78,14 @@ check(exists('assets/vendor/phosphor/phosphor.css'), 'Phosphor icon stylesheet e
 check(exists('assets/vendor/phosphor/Phosphor.woff2'), 'Phosphor icon font exists');
 check(exists('assets/img/projects-header.svg'), 'projects header asset exists');
 check(exists('assets/img/projects-og.png'), 'projects social preview PNG exists');
+for (const locale of ['pt','en']) {
+  const profile = locale === 'pt' ? 'sobre.html' : 'about.html';
+  for (const file of fs.readdirSync(locale).filter(name => name.endsWith('.html'))) {
+    const portraits = read(locale+'/'+file).match(/<img\b[^>]*\bsrc=["']\/assets\/image\.jpg["']/gi) || [];
+    check(portraits.length === (file === 'index.html' || file === profile ? 1 : 0), 'Portrait scope: '+locale+'/'+file);
+  }
+}
+check(exists('assets/image.jpg') && exists('assets/network-base.png') && exists('assets/vendor/phosphor/Phosphor-Fill.woff2'), 'Portrait and map assets');
 const terrain = require('node:zlib').gunzipSync(fs.readFileSync(path.join(root, 'assets/terrain.gz')));
 check(terrain.length === 894 * 690 * 5, 'Blue Terrain grid dimensions');
 const sites = JSON.parse(read('assets/health-sites.json'));

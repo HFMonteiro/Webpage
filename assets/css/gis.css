@@ -1,65 +1,119 @@
-main.gis {max-width:1060px;margin:auto;padding:24px clamp(14px,3vw,36px)}
-main.gis .page-header {padding:0;margin:0 0 16px;border:0}
-main.gis .page-header .lead {max-width:none;margin-top:8px}
-.gis figure {margin:0}
-.gis .bar,.gis figcaption {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
-.gis .bar {margin-bottom:10px}
-.gis .layers,.gis .controls {display:flex;border:1px solid var(--border-color);border-radius:10px;padding:3px;background:var(--surface-color)}
-.gis button {font:inherit;font-weight:600;cursor:pointer;background:transparent;color:var(--text-color);border:0;border-radius:7px;padding:8px 14px}
-.gis button:hover {background:var(--secondary-color)}
-.gis button[aria-pressed=true] {background:#0d47a1;color:white}
-.gis .plot {position:relative;overflow:hidden;border:1px solid var(--border-color);border-radius:12px;background:radial-gradient(ellipse at 50% 40%,white,#eef5fe);height:clamp(390px,56vh,660px)}
-[data-theme=dark] .gis .plot {background:radial-gradient(ellipse at center,#1d3554,#0c192c)}
-.gis canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(1px 5px 5px #0f315425)}
-.gis canvas:active {cursor:grabbing}
-.gis canvas:focus-visible {outline:3px solid #2284ff;outline-offset:-4px}
-.gis .controls {position:absolute;right:12px;bottom:12px;flex-direction:column}
-.gis .controls button {display:grid;place-items:center;width:38px;height:38px;padding:0;font:500 22px system-ui}
-.gis .plot p {position:absolute;bottom:4px;left:12px;font-size:13px}
-.gis figcaption {margin:12px 0;font-size:14px}
-.gis small {white-space:pre;font-size:13px}
-.gis small:before {display:inline-block;content:'';margin-right:10px;width:104px;height:8px;border-radius:2px;background:linear-gradient(90deg,#edf5ff,#2171d8,#031b6c)}
-.gis .access small:before {background:linear-gradient(90deg,#106cf3 50%,#032180 50%)}
-.gis #gesture {font-size:14px}
-.gis details {margin:18px 0;padding:14px 0;border-block:1px solid var(--border-color)}
-.gis summary {cursor:pointer;font-weight:600}
-.gis details p {font-size:14px;margin:12px 0}
-.gis .static .plot {background:white url(/assets/img/projects/health-network.png) center/contain no-repeat}
-.gis .static :is(.controls,.layers,canvas),.gis .static + #gesture {display:none}
-@media(max-width:700px){
-  .gis .plot {height:calc(76vw + 76px)}
-  .gis .layers {width:100%}
-  .gis button {flex:1;padding:9px 2px;font-size:13px}
-  .gis .controls {flex-direction:row;bottom:6px;right:6px}
-  .gis .controls button {flex:none}
+@font-face{font-family:AtlasPins;src:url(/assets/vendor/phosphor/Phosphor-Fill.woff2) format("woff2")}
+body.atlas{--paper:#fff;--ink:#071c49;--blue:#006bed;--line:#cdd7e3;--shadow:0 3px 15px #08204429;background:var(--paper);color:var(--ink);padding:0}
+[data-theme=dark] body.atlas{--paper:#061a35;--ink:#f4faff;--blue:#65c4ff;--line:#365779}
+.atlas>header,.atlas>nav.site-nav{display:flex;align-items:center;color:var(--ink);background:var(--paper);padding:0 3vw;margin:0;height:76px;border:0;box-shadow:none}
+.atlas>header{float:left;gap:18px}
+.atlas>header h1{font:bold clamp(28px,2.7vw,42px)/1 Georgia,serif;letter-spacing:-.05em;color:inherit;margin:0}
+.atlas>header .subtitle{font-size:15px;text-align:left;color:inherit;line-height:1.15;padding-left:16px;border-left:1px solid;margin:0}
+.atlas>nav.site-nav{justify-content:flex-end;gap:clamp(6px,1vw,22px);position:relative;z-index:5}
+.atlas>nav.site-nav :is(a,button,.lang-switcher){color:var(--ink);border-color:var(--line);margin:0}
+.atlas>nav.site-nav a{font-size:clamp(15px,1.3vw,20px);padding:6px .6vw}
+.atlas>nav.site-nav a:is(.lang-active,:hover){color:var(--paper);background:var(--ink)}
+.atlas main.gis{clear:both;max-width:none;padding:0;margin:0;border-top:1px solid var(--line);background:var(--paper)}
+.gis article{position:relative}
+.gis .page-header{position:absolute;top:21svh;left:2.8vw;z-index:2;width:24vw;margin:0;padding:0;border:none;pointer-events:none}
+.atlas .gis .page-header h2{color:var(--ink);font:700 3.8vw/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0;text-wrap:initial;text-shadow:0 0 16px var(--paper)}
+.gis .lead,.gis .bar strong,.gis .site-info [aria-live]{display:none}
+.gis figure{margin:0;position:relative}
+.gis .network,.gis .site-info{display:contents}
+.atlas>footer{margin-inline:0}
+.atlas #scroll-to-top{display:none}
+.gis #camera:not([hidden]){bottom:112px}
+.gis figure:has(#camera:not([hidden])) figcaption{top:12px}
+.atlas .skip-link:not(:focus){transform:translateY(-100%)}
+.gis figure{--height:max(610px,calc(100svh - 77px))}
+.gis .site-key,.gis .layers{top:calc(var(--height) - 96px)}
+.gis figcaption{top:calc(var(--height) - 146px)}
+.gis .site-info label{margin-left:4vw}
+.gis select{padding:9px;max-width:90%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);margin:18px 4vw}
+.gis .scope,.gis article>p,.gis article>a{margin:8px 4vw;font-size:16px;text-align:left}
+.gis .plot p{position:absolute;top:10%;left:45%}
+.gis .static .plot{background:url(/assets/img/projects/health-network.png) center/contain no-repeat}
+.gis .static :is(.controls,.layers,canvas,.site-info){display:none}
+.gis .plot{position:relative;height:max(610px,calc(100svh - 77px));overflow:hidden}
+.gis canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;mask-image:linear-gradient(to right,transparent 11%,black 29%)}
+.gis canvas:active{cursor:grabbing}
+.gis canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
+.gis button{color:var(--ink);border:none;background:none;cursor:pointer;font:inherit;padding:0}
+.gis .controls,.gis .layers,.gis #camera,.gis .pin-label,.gis figcaption{position:absolute;background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:16px;z-index:3}
+.gis .layers,.gis figcaption{left:50%;transform:translateX(-50%);white-space:nowrap}
+.gis .layers,.gis .controls{display:flex;align-items:center;padding:6px}
+.gis .layers button{display:flex;align-items:center;gap:14px;padding:0 22px;min-height:48px;font:600 clamp(15px,1.3vw,21px)/1.2 'Segoe UI',sans-serif}
+.gis .layers button+button{border-left:1px solid var(--line)}
+.gis .layers i{font-size:26px}
+.gis .layers i:last-child{font-size:36px;color:#8596aa}
+.gis .layers button:hover,.gis .layers [aria-pressed=true] i:last-child,.gis .controls button:is(:hover,[aria-expanded=true]){color:var(--blue)}
+.gis .controls{bottom:28px;right:2vw;border-radius:12px;padding:3px}
+.gis .controls button{display:grid;place-items:center;width:40px;height:40px;font-size:23px}
+.gis #camera{right:2vw;bottom:84px;padding:12px 16px;font-size:15px}
+.gis #camera label{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:38px}
+.gis input{accent-color:var(--blue)}
+.gis .site-key{position:absolute;left:2.8vw;display:flex;flex-direction:column-reverse;gap:10px;font-size:clamp(14px,1.2vw,19px);font-weight:600;pointer-events:none;text-shadow:0 0 6px var(--paper)}
+.gis .site-key span{display:flex;align-items:center;gap:10px}
+.gis .pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;isolation:isolate}
+.gis .pin:before,.gis .site-key span:before{content:"\e316";font:32px/1 AtlasPins;color:var(--ink);filter:drop-shadow(0 1px 2px #12284944);-webkit-text-stroke:3px var(--paper);paint-order:stroke fill}
+.gis .site-key span:before{font-size:24px}
+.gis .pin.emergency:before,.gis .site-key span:first-child:before{content:"\e314";color:var(--blue)}
+.gis .pin:is(:hover,[aria-pressed=true]):before{font-size:46px;position:absolute;bottom:-4px;left:-7px;color:var(--blue)}
+.gis .pin i{position:absolute;height:1px;background:var(--ink);top:50%;left:50%;transform-origin:left center;z-index:-1}
+.gis .pin-label{pointer-events:none;padding:5px 12px;font:600 clamp(15px,1.45vw,22px)/1.3 'Segoe UI',sans-serif;border-radius:9px;white-space:nowrap;z-index:1}
+.gis figcaption{padding:6px 12px;font-size:14px;line-height:1.45;border-radius:9px;pointer-events:none}
+.gis small{margin-left:10px;white-space:pre}
+.gis small:before{display:inline-block;content:'';margin-right:8px;width:78px;height:8px;background:linear-gradient(90deg,#f4f8fe,#0c2c7f)}
+.gis .access small:before{background:linear-gradient(90deg,#106cf3 50%,#032180 50%)}
+[data-theme=dark] .gis small:before{background:linear-gradient(90deg,#142f53,#4abeff)}
+[data-theme=dark] .gis .access small:before{background:linear-gradient(90deg,#6fb1ff 50%,white 50%)}
+
+@media(min-width:1025px){
+.atlas>nav.site-nav{flex-wrap:nowrap;padding-left:0}
 }
-.gis .network{display:grid;grid-template-columns:minmax(0,1fr) 280px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden}
-.gis .plot{border:0;border-radius:0;height:clamp(420px,56vh,580px)}
-.gis .site-info{padding:22px;background:var(--surface-color);border-left:1px solid var(--border-color);min-width:0}
-.gis .site-info label{font-size:13px;font-weight:600}
-.gis select{display:block;width:100%;margin:6px 0 24px;padding:10px 6px;font:inherit;font-size:14px;color:inherit;background:var(--surface-color);border:1px solid var(--border-color);border-radius:5px}
-.gis #site-name{font-size:21px;line-height:1.2;display:block}
-.gis .site-info p{font-size:14px;line-height:1.5;margin:8px 0}
-.gis .site-key{display:grid;gap:12px;border-block:1px solid var(--border-color);padding:18px 0;margin:20px 0;font-size:13px}
-.gis .site-key span{display:flex;align-items:center;gap:9px}
-.gis .site-key span:before,.gis .pin:before{content:'';display:grid;place-items:center;position:relative;width:12px;height:12px;border-radius:50%;background:#063567;border:2px solid white;box-shadow:0 0 0 1px #06356788;z-index:1}
-.gis .site-key span:first-child:before,.gis .emergency:before{content:'+';color:white;font:bold 16px/16px Arial;background:#ad3442;border-radius:4px;width:16px;height:16px}
-.gis .pin,.gis .pin:hover,.gis .pin[aria-pressed=true]{position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;padding:0;background:transparent;display:grid;place-items:center}
-.gis .pin[hidden]{display:none}
-.gis .pin[aria-pressed=true]:before,.gis .pin:hover:before{box-shadow:0 0 0 2px #0b315d,0 0 0 6px #5094f669}
-.gis .pin i{position:absolute;height:1.5px;left:50%;top:50%;background:#092c60;transform-origin:left center;pointer-events:none}
-.gis .pin i:after{content:'';position:absolute;right:-2px;top:-1px;width:4px;height:4px;background:#092c60;border-radius:50%}
-.gis .static .network{display:block}
-.gis .static .site-info{display:none}
-.gis .pin-label{position:absolute;pointer-events:none;right:14px;top:14px;background:#102e55;color:#fff;padding:6px 9px;border-radius:4px;font:600 13px/1.3 system-ui;box-shadow:0 2px 6px #19344a26}
-@media(max-width:850px){
-  .gis .pin-label{right:10px;top:8px;max-width:calc(100% - 20px);padding:4px 8px;font-size:12px}
+@media(max-width:1400px){.atlas>header .subtitle{display:none}.gis .layers button{padding:0 12px;gap:8px}}
+@media(min-width:851px){
+.gis .exploring .page-header{clip-path:inset(100%)}
+.gis .exploring canvas{mask-image:none}
+}
+@media(max-width:1024px){
+.atlas>nav.site-nav{height:auto;min-height:76px;padding:8px 3vw}
+.atlas>nav.site-nav .navigation-toggle{margin-left:auto;margin-right:0}
+.atlas>nav.site-nav .navigation-links{border-color:var(--line)}
+}
+@media(min-width:851px) and (max-width:1100px){
+.gis .layers{left:54%}
+.gis .layers button{font-size:14px;padding:0 10px}
+.gis .layers i:first-child{display:none}
+.gis .site-key{font-size:13px;left:1.5vw}
+.gis .site-key span{gap:4px}
+.gis .controls button{width:35px}
 }
 @media(max-width:850px){
-  .gis .network{grid-template-columns:1fr}
-  .gis .site-info{padding:14px;border:0;border-top:1px solid var(--border-color)}
-  .gis .plot{height:clamp(316px,82vw,475px)}
-  .gis .site-key{display:flex;flex-wrap:wrap;margin:12px 0;padding:10px 0}
-  .gis select{margin-bottom:12px;font-size:16px}
-  .gis #site-name{display:none}
+.gis #camera:not([hidden]){bottom:58px}
+.atlas>header{height:60px}
+.atlas>nav.site-nav{min-height:60px}
+.gis .page-header{position:static;width:auto;padding:16px 4vw 0}
+.atlas .gis .page-header h2{font-size:clamp(29px,6vw,40px);line-height:1.04}
+.gis .plot{height:clamp(350px,92vw,520px)}
+.gis canvas{mask-image:none}
+.gis .pin-label{top:8px!important;left:50%!important;transform:translateX(-50%);font-size:14px}
+.gis figure{display:flex;flex-direction:column}
+.gis .plot{order:-3}
+.gis .site-key{order:-2;position:static;flex-direction:row-reverse;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:8px;font-size:13px}
+.gis .site-key span{gap:4px}
+.gis .site-key span:before{font-size:17px}
+.gis .layers,.gis figcaption{position:static;transform:none;width:fit-content;margin:6px auto;white-space:normal;max-width:96vw}
+.gis figcaption{order:-1;text-align:center}
+.gis .layers button{font-size:clamp(12px,3.55vw,14px);padding:0 6px;gap:4px}
+.gis .layers i:first-child{display:none}
+.gis .layers i:last-child{font-size:28px}
+.gis .controls{bottom:4px}
+.gis #camera{bottom:58px}
+.gis .site-info label{margin-top:16px}
+.gis select{margin:6px 4vw}
+}
+@media(max-width:520px){
+.atlas>header{float:none;height:42px;justify-content:center}
+.atlas>header h1{font-size:25px}
+.atlas>nav.site-nav{min-height:48px;padding:2px 4vw}
+.atlas>nav.site-nav .navigation-toggle{margin-right:auto;margin-left:0}
+.gis .pin:before{font-size:26px}
+.gis .pin:is(:hover,[aria-pressed=true]):before{font-size:34px;bottom:0;left:-1px}
 }

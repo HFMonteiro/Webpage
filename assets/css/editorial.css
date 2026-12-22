@@ -1,4 +1,13 @@
 /* Shared editorial hierarchy; feature-page layouts and the homepage remain intact. */
+main .profile-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,4vw,48px);align-items:center}
+main .profile-heading h2{align-self:end}
+main .profile-heading .lead{align-self:start;text-align:left}
+main .profile-heading .profile-photo{grid-area:1/2/3/3;width:clamp(112px,14vw,156px);height:auto;margin:0;transform:none;box-shadow:0 4px 16px #0f4c811a}
+@media(max-width:600px){
+  main .profile-heading h2{align-self:center}
+  main .profile-heading .profile-photo{grid-row:1;width:84px}
+  main .profile-heading .lead{grid-column:1/-1}
+}
 body>header h1,body.home-page>header h1{font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.025em}
 body>header .subtitle,body.home-page>header .subtitle{font-size:14px;font-weight:400;line-height:1.5;text-wrap:balance}
 main .page-header,main.portfolio-page .legal-header{background:transparent;box-shadow:none;text-align:left;padding:0 0 28px;margin:0 0 32px;border-bottom:1px solid var(--border-color)}

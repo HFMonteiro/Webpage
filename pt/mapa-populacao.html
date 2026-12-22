@@ -18,7 +18,6 @@
     <link rel="preload" href="/assets/css/styles.css?v=20261102-motion-preview" as="style">
     <link rel="preload" href="/assets/js/script.js?v=20261102-motion-preview" as="script">
     <link rel="stylesheet" href="/assets/css/styles.css?v=20261102-motion-preview">
-    <link rel="stylesheet" href="/assets/css/gis.css?v=network1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Rede de saúde de Gaia e Espinho | Hugo Monteiro">
     <meta property="og:description" content="Distribuição da população com 65 ou mais anos, localização dos cuidados primários e percursos até à urgência hospitalar.">
@@ -31,13 +30,15 @@
     <link rel="stylesheet" href="/assets/css/site-controls.css?v=20261102-structure">
     <script src="/assets/js/site-controls.js?v=20261102-structure" defer></script>
     <link rel="stylesheet" href="/assets/css/editorial.css?v=20261030-1">
-    <script defer src="/assets/js/gis.js?v=network1"></script>
+    <link rel="stylesheet" href="/assets/vendor/phosphor/phosphor.css">
+    <link rel="stylesheet" href="/assets/css/gis.css?v=atlas3">
+    <script defer src="/assets/js/gis.js?v=atlas3"></script>
 </head>
-<body>
+<body class="atlas">
     <a href="#main" class="skip-link">Saltar para o conteúdo principal</a>
     <header>
         <h1><a class="site-home" href="/pt/">Hugo Monteiro</a></h1>
-        <p class="subtitle">MD/MPH/PhD | Saúde Pública e Saúde Digital</p>
+        <p class="subtitle">MD/MPH/PhD<br>Saúde Pública e Saúde Digital</p>
     </header>
 
     <nav role="navigation" aria-label="Navegação principal">
@@ -67,8 +68,8 @@
           <div class="bar">
             <strong>Vila Nova de Gaia · Espinho · Lomba</strong>
             <div class="layers" role="group" aria-label="Camada">
-              <button aria-pressed="true">População 65+</button>
-              <button aria-pressed="false">Percursos à urgência</button>
+              <button aria-pressed="false"><i class="ph ph-users" aria-hidden="true"></i>População 65+<i class="ph ph-toggle-left" aria-hidden="true"></i></button>
+              <button aria-pressed="false"><i class="ph ph-path" aria-hidden="true"></i>Percursos à urgência<i class="ph ph-toggle-left" aria-hidden="true"></i></button>
             </div>
           </div>
           <div class="network">
@@ -76,9 +77,14 @@
             <canvas tabindex="0" role="img" aria-describedby="gesture" aria-label="Relevo 3D entre o Atlântico e o Douro"></canvas>
             <div class="pins"></div>
             <div class="controls">
-              <button data-action="in" aria-label="Ampliar">+</button>
-              <button data-action="out" aria-label="Reduzir">−</button>
-              <button data-action="reset" aria-label="Repor vista"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+              <button data-action="in" aria-label="Ampliar"><i aria-hidden="true" class="ph ph-plus"></i></button>
+              <button data-action="out" aria-label="Reduzir"><i aria-hidden="true" class="ph ph-minus"></i></button>
+              <button data-action="camera" aria-expanded="false" aria-controls="camera" aria-label="Inclinação e rotação"><i aria-hidden="true" class="ph ph-perspective"></i></button>
+              <button data-action="reset" aria-label="Repor vista"><i aria-hidden="true" class="ph ph-arrow-counter-clockwise"></i></button>
+            </div>
+            <div id="camera" hidden>
+              <label>Inclinação <input id="tilt" type="range" min="18" max="66" value="48"></label>
+              <label>Rotação <input id="rotation" type="range" min="-180" max="180" value="0"></label>
             </div>
             <p role="status">A carregar o mapa…</p>
           </div>
@@ -98,7 +104,7 @@
           </div>
           <figcaption aria-live="polite"><span></span><small></small></figcaption>
         </figure>
-        <p id="gesture">Selecione um ponto no mapa ou uma estrutura na lista.</p>
+        <p id="gesture">Arraste para rodar e inclinar. Com o mapa ampliado, arraste para o deslocar. Pode também usar as setas do teclado.</p>
         <p class="credits"><a href="https://gisserver.ine.pt/arcgis/rest/services/BGRI2021/BGRI/FeatureServer/0">INE · BGRI 2021</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a> · <a href="/pt/legal.html#terrain">Copernicus DEM · JRC</a></p>
         <a href="/pt/projetos.html#project-mapping">Voltar aos projetos</a>
       </article>
