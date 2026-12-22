@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const root = process.cwd();
-const CSS_VERSION = '20261102-motion-preview';
-const JS_VERSION = '20261102-motion-preview';
+const CSS_VERSION = 'motion-stable-1';
+const JS_VERSION = 'motion-stable-1';
 const CSS_HREF = `/assets/css/styles.css?v=${CSS_VERSION}`;
 const JS_SRC = `/assets/js/script.js?v=${JS_VERSION}`;
 let failures = 0;
@@ -110,7 +110,7 @@ check(css.includes('[data-theme="light"] body'), 'explicit light body override e
 check(css.includes('[data-theme="dark"] body'), 'explicit dark body override exists');
 check(css.lastIndexOf('[data-theme="light"] body') > css.lastIndexOf('[data-theme="dark"] body'), 'explicit light override follows dark body rules');
 check(js.includes('initializeThemeToggle'), 'theme toggle initializer exists');
-check(js.includes('initializePageTransitions'), 'page transition initializer exists');
+check(!css.includes('@view-transition') && js.includes('initializeScrollAnimations'), 'native navigation with scroll-only reveals');
 check(!js.includes('initializePublicationFilters'), 'publication filter initializer has been removed');
 check(!css.includes('.publication-tools'), 'publication filter CSS has been removed');
 check(!css.includes('project-card__top'), 'stale project-card__top selector is absent');
@@ -139,6 +139,8 @@ for (const page of pages) {
     check(html.includes(`href="${page.alternate}"`) || html.includes(`href="https://www.hfmonteiro.com${page.alternate}"`), `${page.file} links to alternate language page`);
   }
   check(html.includes(`href="${CSS_HREF}"`), `${page.file} uses versioned stylesheet ${CSS_VERSION}`);
+  const themeInit = html.indexOf('<script src="/assets/js/theme-init.js"></script>');
+  check(themeInit >= 0 && themeInit < html.indexOf('</head>'), `${page.file} applies the saved theme before rendering`);
   check(html.includes(`src="${JS_SRC}"`), `${page.file} uses versioned script ${JS_VERSION}`);
   check(html.includes('id="theme-toggle"'), `${page.file} has theme toggle`);
   check(html.includes('class="skip-link"'), `${page.file} has skip link`);

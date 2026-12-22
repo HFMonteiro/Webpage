@@ -134,6 +134,16 @@ main.portfolio-legal{max-width:860px;padding:50px 0}
 .portfolio-legal a{overflow-wrap:anywhere}
 @keyframes portfolio-detail{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.portfolio-page dialog[open]{animation:none}.portfolio-page .card{transition:none}}
+/* Float only when the 1180px project grid leaves room for the button. */
+@media (max-width: 1360px) {
+    .portfolio-projects ~ .scroll-to-top {
+        position: static;
+        margin: 16px auto calc(16px + env(safe-area-inset-bottom));
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+}
 @media(max-width:950px){.portfolio-training .hero{gap:35px;grid-template-columns:minmax(0,1fr) 270px}.portfolio-page .section{gap:35px}.portfolio-projects .intro{gap:28px}.portfolio-projects .lead{max-width:235px}}
 @media(max-width:700px){main.portfolio-page{width:calc(100% - 16px)}.portfolio-projects .intro{display:block;padding:35px 0 30px}.portfolio-projects .lead{max-width:none;margin-top:22px}.portfolio-page .gallery{grid-template-columns:1fr}.portfolio-page .image-wrap{aspect-ratio:1.8}.portfolio-page .other-grid{grid-template-columns:1fr;gap:22px}.portfolio-page .training-bridge{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 0 40px}.portfolio-page .detail-body{padding:25px}.portfolio-page #detail-title{font-size:29px}.portfolio-page .detail-intro{font-size:16px}.portfolio-page .detail-columns{grid-template-columns:1fr;gap:23px}.portfolio-page .dialog-toolbar{padding:12px 15px}.portfolio-page .dialog-toolbar>span{font-size:11px}.portfolio-page .detail-image img{max-height:42vh}.portfolio-page dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px)}.portfolio-training .hero{grid-template-columns:1fr;gap:30px;padding:35px 0}.portfolio-training .intro{font-size:17px;margin-top:22px}.portfolio-page .edition{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}.portfolio-page .section{grid-template-columns:1fr;gap:28px;padding:38px 0;scroll-margin-top:180px}.portfolio-page .section-index{margin-bottom:12px}.portfolio-page .closing{align-items:flex-start;flex-direction:column;padding:38px 0 45px}.portfolio-page #participation-dialog{padding:34px 25px}.portfolio-legal>section{scroll-margin-top:200px}}
 @media(prefers-reduced-motion:reduce){.portfolio-page *,.portfolio-page *::before,.portfolio-page *::after{animation:none!important;transition:none!important}.portfolio-page .card:hover,.portfolio-page .card:focus-visible,.portfolio-page .card:hover img,.portfolio-page .card:focus-visible img,.portfolio-page .button:hover{transform:none}}

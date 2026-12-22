@@ -45,9 +45,6 @@
             // Set current year in footer
             setCurrentYear();
 
-            // Initialize subtle entry and page-to-page transitions
-            initializePageTransitions();
-
             // Initialize theme toggle
             initializeThemeToggle();
 
@@ -86,7 +83,7 @@
         }
 
         // Check for saved theme preference or default to light mode
-        const currentTheme = localStorage.getItem('theme') || 'light';
+        const currentTheme = document.documentElement.dataset.theme || 'light';
 
         // Apply the theme
         applyTheme(currentTheme);
@@ -167,16 +164,6 @@
         }
     }
 
-    function initializePageTransitions() {
-        const root = document.documentElement;
-        const showPage = function() {
-            root.classList.remove('page-leaving');
-            root.classList.add('page-ready');
-        };
-
-        showPage();
-        window.addEventListener('pageshow', showPage);
-    }
     
     // Enhanced smooth scrolling with accessibility
     function initializeSmoothScrolling() {
@@ -219,10 +206,12 @@
     
     // Initialize scroll-triggered animations
     function initializeScrollAnimations() {
+        // Never hide the initial viewport, a deep link or a restored scroll position.
+        const restoring = location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
         const targets = Array.from(document.querySelectorAll(
             'main > section, main .home-work > h2, main .activity-row, main .gallery .project, main article'
         )).filter(target => {
-            if (target.closest('dialog')) return false;
+            if (restoring || target.closest('dialog') || target.getBoundingClientRect().top < window.innerHeight) return false;
             if (target.parentElement === document.querySelector('main') && target.matches('section')) {
                 return !target.querySelector('section, .activity-row, .gallery .project, article');
             }
@@ -260,7 +249,7 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+            }, { rootMargin: '0px 0px 40px 0px' });
             targets.forEach(target => observer.observe(target));
         } catch (error) {
             targets.forEach(target => target.classList.remove('reveal-target', 'is-visible'));

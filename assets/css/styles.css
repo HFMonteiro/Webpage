@@ -2655,42 +2655,7 @@ body.home-page > footer {
   box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.12);
 }
 
-/* Native cross-document transitions are progressive enhancement; links stay native. */
-@view-transition {
-  navigation: auto;
-}
-
-main {
-  view-transition-name: main-content;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-}
-
-::view-transition-old(main-content),
-::view-transition-new(main-content) {
-  animation-duration: 180ms;
-  animation-timing-function: ease-out;
-}
-
-::view-transition-old(main-content) {
-  animation-name: main-content-out;
-}
-
-::view-transition-new(main-content) {
-  animation-name: main-content-in;
-}
-
-@keyframes main-content-out {
-  to { opacity: 0; transform: translateY(-4px); }
-}
-
-@keyframes main-content-in {
-  from { opacity: 0; transform: translateY(4px); }
-}
-
+/* Keep navigation native; only content below the fold fades in. */
 .reveal-target {
   opacity: 1;
   transform: none;
@@ -2822,11 +2787,6 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-
   .reveal-target,
   .reveal-target.is-visible {
     opacity: 1 !important;
