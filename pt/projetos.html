@@ -30,7 +30,7 @@
     <link rel="preload" href="/assets/css/styles.css?v=motion-stable-1" as="style">
     <link rel="preload" href="/assets/js/script.js?v=motion-stable-1" as="script">
     <link rel="stylesheet" href="/assets/css/styles.css?v=motion-stable-1">
-    <link rel="stylesheet" href="/assets/css/portfolio-pages.css?v=blue3">
+    <link rel="stylesheet" href="/assets/css/portfolio-pages.css?v=demos1">
     <link rel="stylesheet" href="/assets/css/site-controls.css?v=20261102-structure">
     <script src="/assets/js/site-controls.js?v=20261102-structure" defer></script>
     <link rel="stylesheet" href="/assets/css/editorial.css?v=20261030-1">
@@ -71,7 +71,7 @@
       <article class="project" style="--delay:0ms">
         <button class="card" type="button" id="project-hospital" data-project="hospital" aria-haspopup="dialog" aria-label="Explorar Hospital Simulator">
           <span class="image-wrap hospital"><img src="/assets/img/projects/hospital-plan.png" alt="Planta isométrica do Hospital Planner com uma cama selecionada" width="1600" height="900"><span class="image-action" aria-hidden="true">Explorar</span></span>
-          <span class="card-body"><span class="category">Simulação · Protótipo</span><strong>Hospital Simulator</strong><span class="description">Explorar espaços, recursos e cenários de resposta hospitalar, numa experiência visual de simulação.</span><span class="card-foot">Ver por dentro <span aria-hidden="true">↗</span></span></span>
+          <span class="card-body"><span class="category">Simulação · Protótipo</span><strong>Hospital Simulator</strong><span class="description">Comparar cenários de afluência à urgência e perceber como a capacidade de resposta influencia as filas e os tempos de espera.</span><span class="card-foot">Ver por dentro <span aria-hidden="true">↗</span></span></span>
         </button>
       </article>
       <article class="project" id="planeamento" style="--delay:100ms">
@@ -102,7 +102,22 @@
       <div><p class="section-label">Entre outros</p><h3 id="other-title">Documentos e relatórios,<br>com menos trabalho manual.</h3></div>
       <div class="other-grid">
         <article><span class="project-mark" aria-hidden="true">01 / OCR</span><h4>Leitor OCR com IA local</h4><p>Extrair informação de boletins PDF, conferir os valores no documento original e preparar dados para análise. A IA corre no próprio computador; a revisão fica com o utilizador.</p></article>
-        <article><span class="project-mark" aria-hidden="true">02 / Relatórios</span><h4>Automação de relatórios</h4><p>Reunir informação de documentos, tabelas e emails numa base estruturada. Verificar campos, identificar o que precisa de revisão e gerar relatórios a partir dessa informação.</p></article>
+        <article id="project-powerbi">
+          <span class="project-mark" aria-hidden="true">02 / Power BI</span>
+          <h4>Da pergunta ao relatório</h4>
+          <p>Um protótipo que usa IA para explorar dados, sugerir gráficos e preparar relatórios em Power BI. Os resultados são conferidos com a fonte original.</p>
+          <figure class="report-demo">
+            <figcaption>Que produtos geraram mais lucro em 2014?</figcaption>
+            <div class="profit-row"><span>Paseo</span><span class="profit-track"><span style="width:100%"></span></span><strong>3 697 584,86</strong></div>
+            <div class="profit-row"><span>VTT</span><span class="profit-track"><span style="width:58.32%"></span></span><strong>2 156 422,79</strong></div>
+            <div class="profit-row"><span>Amarilla</span><span class="profit-track"><span style="width:54.96%"></span></span><strong>2 032 154,53</strong></div>
+            <small>Demo · Microsoft Financial Sample · 525 registos de 2014</small>
+            <details>
+              <summary>Como conferi os valores</summary>
+              <p>Somei o lucro de cada produto e comparei o total com as vendas menos o custo dos produtos vendidos. Os dois cálculos coincidiram nos seis produtos. O gráfico mostra os três primeiros.</p>
+            </details>
+          </figure>
+        </article>
       </div>
     </section>
     <section class="training-bridge" aria-labelledby="training-title"><div><p class="section-label">Formação e consultoria</p><h3 id="training-title">Aplicar estas ideias<br>à sua equipa.</h3><p>Formação em IA na saúde e apoio à análise de dados e à melhoria de processos administrativos.</p></div><a class="bridge-link" href="/pt/formacao-palestras.html">Conhecer a formação e pedir proposta <span aria-hidden="true">↗</span></a></section>
@@ -115,6 +130,11 @@
 <dialog id="project-dialog" aria-labelledby="detail-title">
     <div class="dialog-toolbar"><span id="detail-category"></span><button id="close" type="button" aria-label="Fechar detalhes">Fechar <span aria-hidden="true">×</span></button></div>
     <div class="detail-image"><img id="detail-image" src="/assets/img/projects/hospital-plan.png" alt="Planta isométrica do Hospital Planner com uma cama selecionada"></div>
+    <figure id="queue-demo" hidden>
+      <figcaption>Pessoas à espera de triagem</figcaption>
+      <div class="queue-grid"></div>
+      <small>Exemplo fictício · 6 triagens a cada 15 minutos. Sem fila inicial.</small>
+    </figure>
     <div class="detail-body"><p class="section-label" id="detail-status"></p><h3 id="detail-title"></h3><p class="detail-intro" id="detail-intro"></p><div class="detail-columns"><section><h4>O projeto</h4><p id="detail-context"></p></section><section><h4>O que permite fazer</h4><p id="detail-features"></p></section></div><a id="detail-link" class="public-link" href="https://webplsulsge.vercel.app/objetivos-eixos.html" target="_blank" rel="noopener" hidden>Visitar o WebPLS <span aria-hidden="true">↗</span></a></div>
   </dialog>
 
@@ -133,6 +153,6 @@
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
     </button>
     <script src="/assets/js/script.js?v=motion-stable-1" defer></script>
-    <script src="/assets/js/projects.js?v=network3d" defer></script>
+    <script src="/assets/js/projects.js?v=demos1" defer></script>
 </body>
 </html>

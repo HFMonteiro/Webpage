@@ -50,6 +50,36 @@ html[data-theme=dark] main.portfolio-page{--bg:#1a1a1a;--text:#edf3fb;--muted:#b
 @media(max-width:700px){.portfolio-page .side-projects{grid-template-columns:1fr;gap:18px;padding:26px 0 34px}.portfolio-page .side-project-link{padding:16px;gap:16px}}
 .portfolio-page .other-grid h4{font-size:21px;margin:12px 0}
 .portfolio-page .other-grid p{font-size:15px;max-width:510px}
+.report-demo, #queue-demo {
+    margin: 20px 0 0;
+    padding: clamp(14px, 2vw, 24px);
+    border: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: 10px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+#queue-demo { margin: 22px 4% 0; }
+.report-demo figcaption, #queue-demo figcaption { font-size: 17px; font-weight: 600; margin-bottom: 16px; }
+.profit-row, .queue-row {
+    display: grid;
+    grid-template-columns: 5em 1fr 8em;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 14px;
+}
+.profit-row strong { text-align: right; white-space: nowrap; }
+.profit-track span, .queue-row span { display:block; height:10px; background:var(--accent); border-radius: 0 3px 3px 0; }
+.queue-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px; font-size:15px; }
+.queue-row { grid-template-columns: 4em 1fr 2ch; }
+.queue-grid > div:first-child .queue-row span { opacity:.65; }
+.report-demo small, #queue-demo small { display:block; color:var(--muted); font-size:13px; margin-top:14px; }
+.report-demo summary { color:var(--accent); font-size:14px; cursor:pointer; padding:14px 0 6px; }
+@media(max-width: 900px) {
+    .profit-row { grid-template-columns:1fr auto; margin-bottom:12px; gap:4px; }
+    .profit-track { grid-column:1/-1; grid-row:2; }
+}
 .portfolio-page .training-bridge{display:flex;align-items:center;justify-content:space-between;gap:36px;border-top:1px solid var(--line);padding:42px 0 55px}
 .portfolio-page .training-bridge p:not(.section-label){font-size:15px;margin-top:18px;max-width:560px}
 .portfolio-page .bridge-link{display:inline-flex;align-items:center;gap:20px;font-size:14px;font-weight:600;max-width:330px}

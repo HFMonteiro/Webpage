@@ -3,9 +3,9 @@ const projects = {
   hospital: {
     title: 'Hospital Simulator', category: 'Simulação hospitalar', status: 'Protótipo demonstrativo',
     image: '/assets/img/projects/hospital-plan.png', alt: 'Planta isométrica do Hospital Planner com uma cama selecionada',
-    intro: 'Como se relacionam os espaços, os recursos e a resposta de um hospital?',
+    intro: 'O que acontece à fila de triagem quando chegam mais pessoas à urgência?',
     context: 'Um simulador para explorar cenários de organização e resposta hospitalar a partir de uma planta. Foi desenvolvido para experimentar e discutir hipóteses, não para orientar decisões clínicas.',
-    features: 'Alternar entre a planta 2D e a vista isométrica, configurar recursos, executar cenários e rever o que aconteceu.',
+    features: 'Altere os recursos disponíveis e compare as filas e os tempos de espera em diferentes cenários. O gráfico ilustra o efeito de aumentar as chegadas sem reforçar a equipa.',
     link: null
   },
   webpls: {
@@ -37,9 +37,9 @@ const projectsEn = {
   hospital: {
     title:'Hospital Simulator', category:'Hospital simulation', status:'Demonstration prototype',
     image:'/assets/img/projects/hospital-plan.png', alt: 'Hospital Planner isometric layout with a bed selected',
-    intro:'How do hospital spaces, resources and response scenarios fit together?',
+    intro:'What happens to the triage queue when more people arrive at the emergency department?',
     context:'A simulator for exploring hospital organisation and response scenarios using a floor plan. It was developed to test and discuss ideas, not to guide clinical decisions.',
-    features:'Switch between 2D and isometric views, configure resources, run scenarios and review what happened.', link:null
+    features:'Adjust resources and compare queues and waiting times across scenarios. The chart illustrates what happens when arrivals increase but staffing stays the same.', link:null
   },
   webpls: {
     title:'WebPLS Gaia', category:'Health planning', status:'Public portal · Strategic priorities',
@@ -66,6 +66,25 @@ const projectsEn = {
   }
 };
 const dialog = document.getElementById('project-dialog');
+const queueDemo = document.getElementById('queue-demo');
+const pt = document.documentElement.lang.startsWith('pt');
+// Illustrative queue balance, not a simulator export. Both panels use the same scale.
+for (const arrivals of [7, 9]) {
+    const panel = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = arrivals + (pt ? ' chegadas / 15 min' : ' arrivals / 15 min');
+    panel.append(title);
+    for (let interval = 1; interval <= 4; interval++) {
+        const waiting = (arrivals - 6) * interval;
+        const row = document.createElement('div');
+        row.className = 'queue-row';
+        const bar = document.createElement('span');
+        bar.style.width = (100 * waiting / 12) + '%';
+        row.append(interval * 15 + ' min', bar, String(waiting));
+        panel.append(row);
+    }
+    queueDemo.querySelector('.queue-grid').append(panel);
+}
 const link = document.getElementById('detail-link');
 const originalLabel = link.firstChild.textContent;
 let previousFocus;
@@ -79,6 +98,7 @@ document.querySelectorAll('[data-project]').forEach(button => {
     const image = document.getElementById('detail-image');
     image.src = project.image;
     image.alt = project.alt;
+    queueDemo.hidden = button.dataset.project !== 'hospital';
     link.firstChild.textContent = project.label || originalLabel;
     link.target = project.label ? '_self' : '_blank';
     if (!project.link) link.removeAttribute('href');
