@@ -247,3 +247,25 @@ for (const testCase of cases) {
     expect(failedRequests).toEqual([]);
   });
 }
+
+for (const locale of ['pt', 'en']) {
+  test(`${locale} genealogy personal project remains private and responsive`, async ({ page }) => {
+    await page.goto(baseURL + (locale === 'pt' ? '/pt/projetos.html' : '/en/projects.html'));
+    const genealogy = page.locator('#project-genealogy');
+    const orbit = page.locator('.side-project-list a[href^="https://orbitviva.com/"]');
+    await expect(orbit).toHaveCount(1);
+    await expect(genealogy.locator('strong')).toHaveText(locale === 'pt' ? 'Genealogia' : 'Genealogy');
+    await expect(genealogy.locator('a, button, iframe')).toHaveCount(0);
+    await expect(genealogy.locator('small')).toHaveText(locale === 'pt' ? 'Investigação pessoal · dados familiares reservados' : 'Personal research · family data kept private');
+    await expect(genealogy.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await genealogy.scrollIntoViewIfNeeded();
+      await expect(genealogy).toBeVisible();
+      const a = await orbit.boundingBox(), b = await genealogy.boundingBox();
+      expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
+      expect(b.x).toBeGreaterThanOrEqual(0);
+      expect(b.x + b.width).toBeLessThanOrEqual(width + 1);
+    }
+  });
+}
