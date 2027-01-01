@@ -1,6 +1,6 @@
 # Publications
 
-*Last updated: December 05, 2026*
+*Last updated: January 01, 2027*
 
 This list is regularly updated from the ORCID profile.
 

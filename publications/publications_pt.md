@@ -1,6 +1,6 @@
 # Publicações
 
-*Última atualização: 05/12/2026*
+*Última atualização: 01/01/2027*
 
 A lista é atualizada a partir do perfil ORCID.
 
